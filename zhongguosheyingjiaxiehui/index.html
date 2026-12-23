@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国摄影家协会官网_摄影艺术交流平台_会员摄影作品展</title>
+<meta name="description" content="中国摄影家协会官网是摄影艺术交流与作品展示平台，提供协会资讯、会员作品展、摄影创作指导与影赛报名入口。">
+<meta name="keywords" content="中国摄影家协会官网,摄影艺术交流,会员摄影作品展,摄影创作,影赛报名">
+<meta property="og:title" content="中国摄影家协会官网">
+<meta property="og:description" content="摄影艺术交流与会员摄影作品展示平台，汇聚创作指导、影赛资讯与会员风采。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f4b7c;
+  --brand-600:#243b63;
+  --brand-100:#e8eef8;
+  --accent:#c96f2b;
+  --accent-100:#fbeee2;
+  --ink:#1c2433;
+  --ink-2:#4a5568;
+  --line:#d9e0ec;
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(31,50,88,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(.95rem,.9rem + .25vw,1.02rem);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+.eyebrow{
+  font-size:.78rem;letter-spacing:.16em;color:var(--accent);
+  text-transform:uppercase;font-weight:700;margin:0 0 .5rem
+}
+h1,h2,h3{line-height:1.3;margin:0 0 .7rem;letter-spacing:.01em}
+h1{font-size:clamp(1.75rem,1.2rem + 2.6vw,3rem)}
+h2{font-size:clamp(1.35rem,1.1rem + 1.1vw,1.95rem)}
+h3{font-size:clamp(1.05rem,.98rem + .4vw,1.22rem)}
+p{margin:0 0 1rem;color:var(--ink-2)}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:999px;
+  background:var(--brand);color:#fff;font-weight:600;font-size:.94rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.btn:hover{background:var(--brand-600);color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(47,75,124,.28)}
+.btn.ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+.btn.ghost:hover{background:var(--brand-100);color:var(--brand-600)}
+.btn.small{padding:.45rem .95rem;font-size:.84rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:.65rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.06rem;color:var(--brand);letter-spacing:.02em}
+.logo:hover{text-decoration:none;color:var(--brand-600)}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.92rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:transparent;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .6rem;font-size:1.2rem;line-height:1;color:var(--brand);cursor:pointer;
+}
+.main-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.main-nav a{
+  display:block;padding:.5rem .8rem;border-radius:9px;font-size:.93rem;font-weight:600;color:var(--ink);
+}
+.main-nav a:hover,.main-nav a[aria-current]{background:var(--brand-100);color:var(--brand-600);text-decoration:none}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(115deg,#1e3355 0%,#2f4b7c 55%,#3d5f96 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:url("https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1400&q=60") center/cover no-repeat;
+  opacity:.22;mix-blend-mode:luminosity;
+}
+.hero-inner{position:relative;z-index:1;padding:clamp(2.6rem,6vw,5rem) 0;display:grid;gap:2rem;
+  grid-template-columns:1fr;}
+.hero h1{color:#fff;margin-bottom:1rem}
+.hero p{color:#dbe6f7;font-size:clamp(.96rem,.92rem + .3vw,1.10rem);max-width:56ch}
+.hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.4rem 0 1.8rem;padding:0;list-style:none}
+.hero-badges li{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.32rem .85rem;border-radius:999px;font-size:.82rem;color:#eaf1fd;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.hero-actions .btn{background:#fff;color:var(--brand-600)}
+.hero-actions .btn:hover{background:var(--accent);color:#fff}
+.hero-actions .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.hero-actions .btn.ghost:hover{background:rgba(255,255,255,.16);color:#fff}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem;padding:0;list-style:none}
+.stats li{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:1rem}
+.stats b{display:block;font-size:1.5rem;color:#fff;font-weight:800}
+.stats span{font-size:.82rem;color:#c8d9f2}
+
+/* sections */
+section{padding:clamp(2.4rem,5vw,4rem) 0}
+.section-head{max-width:72ch;margin-bottom:1.8rem}
+.section-alt{background:#fff;border-block:1px solid var(--line)}
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:1fr}
+.g2{grid-template-columns:1fr}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d2ec}
+.card figure{margin:0;overflow:hidden;aspect-ratio:16/10;background:var(--brand-100)}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.card:hover figure img{transform:scale(1.05)}
+.card-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;flex:1}
+.tagline{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .6rem}
+.tag{
+  font-size:.74rem;padding:.18rem .6rem;border-radius:999px;background:var(--brand-100);
+  color:var(--brand-600);font-weight:700;border:1px solid #d3e0f4;
+}
+.tag.warm{background:var(--accent-100);color:#a2541c;border-color:#f0d8c1}
+.card-body p{font-size:.92rem;margin-bottom:.8rem}
+.card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+.meta{font-size:.8rem;color:#6b7a91}
+.actions{display:flex;gap:.45rem}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;
+  padding:.3rem .75rem;font-size:.8rem;color:var(--ink-2);font-weight:600;
+  display:inline-flex;align-items:center;gap:.32rem;transition:all .18s ease;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand-600);background:var(--brand-100)}
+.icon-btn.liked{background:#fdecec;border-color:#f3b6b6;color:#c02c2c}
+.icon-btn.saved{background:var(--accent-100);border-color:#ecc39a;color:#a2541c}
+
+/* filter/search */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;
+}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.38rem .9rem;
+  font-size:.85rem;font-weight:600;color:var(--ink-2);cursor:pointer;transition:all .18s ease;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-600)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.28rem .3rem .28rem .9rem}
+.search-box input{
+  border:0;background:transparent;padding:.35rem 0;font-size:.88rem;color:var(--ink);min-width:11rem;font-family:inherit;
+}
+.search-box input:focus{outline:none}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:700;cursor:pointer}
+.empty-note{display:none;padding:1.4rem;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-2);background:#fff}
+
+/* feature list */
+.feature-list{display:grid;gap:1rem;grid-template-columns:1fr;padding:0;margin:0;list-style:none}
+.feature-list li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:1rem 1.1rem}
+.feature-list h3{margin-bottom:.3rem;font-size:1.02rem}
+.feature-list p{margin:0;font-size:.92rem}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:.9rem 1.1rem;
+  font-size:.97rem;font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-100)}
+.faq-q .sign{color:var(--accent);font-weight:800;flex:0 0 auto}
+.faq-a{display:none;padding:0 1.1rem 1rem;font-size:.92rem;color:var(--ink-2)}
+.faq-item.open .faq-a{display:block}
+.faq-item.open .faq-q{background:var(--brand-100)}
+
+/* quote */
+.quote{background:linear-gradient(120deg,#1e3355,#2f4b7c);color:#fff;border-radius:var(--radius);padding:clamp(1.4rem,4vw,2.4rem)}
+.quote p{color:#dbe6f7;font-size:1.05rem}
+.quote cite{display:block;margin-top:.8rem;font-style:normal;font-size:.86rem;color:#a9c2e6;font-weight:700}
+
+/* footer */
+footer{background:#1a2740;color:#c2d0e6;padding:2.6rem 0 1.4rem;margin-top:0}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.footer-grid{display:grid;gap:1.8rem;grid-template-columns:1fr}
+footer a{color:#a9c2e6}
+footer a:hover{color:#fff}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.4rem;font-size:.9rem}
+.copy{font-size:.82rem;color:#8ea3c2;border-top:1px solid rgba(255,255,255,.13);margin-top:1.8rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.15rem;border-radius:999px;
+  font-size:.86rem;font-weight:600;opacity:0;pointer-events:none;transition:all .28s ease;z-index:99;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.05rem;cursor:pointer;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:70;box-shadow:var(--shadow);
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(-4px)}
+
+@media (min-width:768px){
+  .hero-inner{grid-template-columns:1.15fr .85fr;align-items:center}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+  .feature-list{grid-template-columns:repeat(2,1fr)}
+}
+@media (min-width:1024px){
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1.6fr 1fr 1fr 1fr}
+}
+@media (max-width:859px){
+  .nav-toggle{display:inline-flex}
+  .main-nav{max-height:0;overflow:hidden;transition:max-height .28s ease;flex-basis:100%;}
+  .main-nav.open{max-height:520px}
+  .main-nav ul{flex-direction:column;padding:.4rem 0}
+  .main-nav a{padding:.6rem .7rem}
+  .header-inner{flex-wrap:wrap}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"中国摄影家协会官网",
+  "url":"https://www.chinaphotoassociation.example/",
+  "description":"中国摄影家协会官网是摄影艺术交流与作品展示平台，提供协会资讯、会员作品展、摄影创作指导与影赛报名入口。",
+  "foundingDate":"2026-12-03",
+  "areaServed":"中国",
+  "knowsAbout":["摄影艺术交流","会员摄影作品展","摄影创作","影赛报名"],
+  "sameAs":["https://www.chinaphotoassociation.example/"]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="中国摄影家协会官网首页">
+      <span class="logo-mark" aria-hidden="true">摄</span>
+      <span>中国摄影家协会官网</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="打开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" aria-current="page">首页</a></li>
+        <li><a href="#works">会员作品展</a></li>
+        <li><a href="#topics">摄影创作</a></li>
+        <li><a href="#events">影赛资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系协会</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">摄影艺术交流 · 会员服务</p>
+        <h1 id="heroTitle">中国摄影家协会官网：让每一次快门都被看见</h1>
+        <p>
+          作为面向全国摄影爱好者的摄影艺术交流平台，中国摄影家协会官网汇聚会员摄影作品展、年度影赛资讯、摄影创作指导与线下活动记录。我们相信，一张照片的价值不止于画面本身，更在于它记录的时间、地点与人心。无论你使用微单、旁轴还是胶片，这里都为你的影像提供被阅读、被讨论、被收藏的空间。
+        </p>
+        <ul class="hero-badges">
+          <li>会员作品展</li>
+          <li>摄影创作指导</li>
+          <li>影赛报名入口</li>
+          <li>影像沙龙</li>
+          <li>器材经验分享</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn" href="#works">浏览会员作品展</a>
+          <a class="btn ghost" href="#events">查看影赛资讯</a>
+        </div>
+      </div>
+      <ul class="stats">
+        <li><b>1,860+</b><span>会员作品在展</span></li>
+        <li><b>42</b><span>年度影像活动</span></li>
+        <li><b>27</b><span>创作指导专题</span></li>
+        <li><b>12</b><span>区域影像分会</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="works" class="section-alt" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Member Gallery</p>
+        <h2 id="worksTitle">会员摄影作品展：以镜头记录日常与远方</h2>
+        <p>
+          本栏由中国摄影家协会官网会员投稿与编辑推荐共同组成。每一组作品都保留了拍摄地点、创作年份与作者自述，你可以按题材筛选，也可以用关键词检索。点击“点赞”记录你的共鸣，点击“收藏”把喜欢的作品加入个人清单。
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="作品题材筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="风光" aria-pressed="false">风光</button>
+          <button class="chip" data-filter="人文" aria-pressed="false">人文</button>
+          <button class="chip" data-filter="纪实" aria-pressed="false">纪实</button>
+          <button class="chip" data-filter="生态" aria-pressed="false">生态</button>
+        </div>
+        <form class="search-box" id="searchForm" role="search" aria-label="站内作品搜索">
+          <label class="sr-only" for="searchInput" style="position:absolute;left:-9999px">搜索作品</label>
+          <input id="searchInput" type="search" placeholder="搜索作品标题或地点…" autocomplete="off">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+
+      <div class="grid g3" id="cardGrid">
+
+        <article class="card" data-tags="风光" data-name="凌晨四点的海岸线">
+          <figure><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=60" alt="清晨海滩上长曝光形成的海雾与礁石" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">风光</span><span class="tag warm">长曝光</span></div>
+            <h3>凌晨四点的海岸线</h3>
+            <p>作者在浙东海湾守候三个清晨，以三十秒长曝光记录潮汐退去后的礁石纹理，海水在画面中化为柔和的灰蓝绸缎。</p>
+            <div class="card-foot">
+              <span class="meta">林守川 · 2026 夏</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="128" aria-label="点赞这幅作品">♥ <span>128</span></button>
+                <button class="icon-btn save-btn" aria-label="收藏这幅作品">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="人文" data-name="老街茶馆的十点半">
+          <figure><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=60" alt="老街茶馆里围坐交谈的茶客与蒸汽" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">人文</span><span class="tag warm">街拍</span></div>
+            <h3>老街茶馆的十点半</h3>
+            <p>三十五毫米定焦贴近桌面，捕捉茶客抬手添水的瞬间。作者认为人文摄影的关键不是隐藏，而是等待被接受。</p>
+            <div class="card-foot">
+              <span class="meta">周知远 · 2026 春</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="96" aria-label="点赞这幅作品">♥ <span>96</span></button>
+                <button class="icon-btn save-btn" aria-label="收藏这幅作品">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="纪实" data-name="夜班检修工的手">
+          <figure><img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=60" alt="夜间工业机房内检修人员手部特写" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">纪实</span><span class="tag warm">黑白</span></div>
+            <h3>夜班检修工的手</h3>
+            <p>一组十二张的纪实专题，用高感光度与弱光环境呈现夜间检修的细节。作品在协会年度影像沙龙中作为范例讨论。</p>
+            <div class="card-foot">
+              <span class="meta">许亦青 · 2026 秋</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="174" aria-label="点赞这幅作品">♥ <span>174</span></button>
+                <button class="icon-btn save-btn" aria-label="收藏这幅作品">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="生态" data-name="湿地候鸟的落脚点">
+          <figure><img src="https://images.unsplash.com/photo-1470115636492-6d2b56f9146d?auto=format&fit=crop&w=800&q=60" alt="湿地浅滩上成群停歇的候鸟与倒影" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">生态</span><span class="tag warm">自然</span></div>
+            <h3>湿地候鸟的落脚点</h3>
+            <p>使用四百毫米长焦在五百米外拍摄，避免惊扰鸟群。作者强调生态摄影的第一原则是保持距离，画面永远让位于动物安全。</p>
+            <div class="card-foot">
+              <span class="meta">邓雨眠 · 2026 秋</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="143" aria-label="点赞这幅作品">♥ <span>143</span></button>
+                <button class="icon-btn save-btn" aria-label="收藏这幅作品">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="风光" data-name="高原垭口的云墙">
+          <figure><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=60" alt="高原群山垭口上方堆积的厚重云层" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">风光</span><span class="tag warm">广角</span></div>
+            <h3>高原垭口的云墙</h3>
+            <p>海拔四千三百米的垭口，云层在十分钟内压过山脊。作者用渐变镜压住天空高光，保住了山体暗部的层次与质感。</p>
+            <div class="card-foot">
+              <span class="meta">苏野 · 2026 夏</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="88" aria-label="点赞这幅作品">♥ <span>88</span></button>
+                <button class="icon-btn save-btn" aria-label="收藏这幅作品">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="人文" data-name="稻田边的毕业合影">
+          <figure><img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=60" alt="乡村稻田边学生们的集体合影" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">人文</span><span class="tag warm">群像</span></div>
+            <h3>稻田边的毕业合影</h3>
+            <p>作者回到自己曾任教的乡村小学，用中画幅拍摄毕业合影。他说，最好的合影不是所有人都看镜头，而是有人正在笑。</p>
+            <div class="card-foot">
+              <span class="meta">何知微 · 2026 夏</span>
+              <div class="actions">
+                <button class="icon-btn like-btn" data-count="205" aria-label="点赞这幅作品">♥ <span>205</span></button>
+                <button class="icon-btn save-btn" aria-label="收藏这幅作品">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-note" id="emptyNote">没有找到匹配的作品，换一个关键词或题材再试试。</p>
+    </div>
+  </section>
+
+  <section id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Creation Guidance</p>
+        <h2 id="topicsTitle">摄影创作指导：从构思到成片的完整路径</h2>
+        <p>
+          摄影创作指导是中国摄影家协会官网面向会员的核心服务之一。我们不谈玄妙的“感觉”，而是把创作拆解成可以练习的步骤：先明确想表达什么，再选择能承载它的光线、镜头与时机，最后在后期把画面中多余的部分减掉。
+        </p>
+      </div>
+      <ul class="feature-list">
+        <li>
+          <h3>主题先行：用一句话说清你的照片</h3>
+          <p>拍摄前先写下这句话：“这张照片想让人看到什么。”写不出来，说明动机尚未清晰。清晰的主题会自然决定你的机位高低、焦段长短与拍摄时刻。</p>
+        </li>
+        <li>
+          <h3>光线是最大变量</h3>
+          <p>同一处场景在清晨、正午与黄昏会呈现完全不同的情绪。摄影创作中值得投入最多时间的，往往不是器材，而是对光线的观察与等待。</p>
+        </li>
+        <li>
+          <h3>构图做减法</h3>
+          <p>取景时先判断画面里哪些元素真正服务于主题，其余的一律移出画面或等它离开。虚化、留白与裁切都是减法的工具。</p>
+        </li>
+        <li>
+          <h3>后期克制的三个原则</h3>
+          <p>保留真实影调、不做过度锐化、不添加原始拍摄中没有的痕迹。后期的作用是还原现场的层次，而不是制造另一种现实。</p>
+        </li>
+        <li>
+          <h3>组照的结构感</h3>
+          <p>一组作品应当有开场、展开与收束。开头一张建立环境，中间几张推进细节，结尾一张留出情绪出口。</p>
+        </li>
+        <li>
+          <h3>投稿前的自检清单</h3>
+          <p>检查画面边缘是否有多余元素、地平线是否倾斜、主体是否被无关高光抢走注意力，最后确认原始文件与后期版本一致。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="events" class="section-alt" aria-labelledby="eventsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">News &amp; Exhibitions</p>
+        <h2 id="eventsTitle">影赛资讯与协会动态：正在进行与即将开启</h2>
+        <p>
+          影赛报名、作品征集与线下沙龙的最新安排在此发布。以下信息按时间排列，会员可在影赛报名入口提交作品，也可通过站内复制链接把资讯分享给同好。
+        </p>
+      </div>
+      <div class="grid g2">
+
+        <article class="card" data-tags="影赛" data-name="年度城市纪实影像征集">
+          <figure><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=60" alt="城市夜景街道与车流灯轨的纪实画面" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">影赛</span><span class="tag warm">征集中</span></div>
+            <h3>年度城市纪实影像征集</h3>
+            <p>面向全国会员征集城市生活纪实作品，鼓励以持续的日常观察代替猎奇视角。评审关注叙事完整性与拍摄伦理，最终入选作品将在协会年度展览中呈现。征集截止至 2026 年 12 月 28 日。</p>
+            <div class="card-foot">
+              <span class="meta">截止 2026-12-28</span>
+              <div class="actions">
+                <button class="icon-btn copy-btn" data-url="https://www.chinaphotoassociation.example/events/city-doc">复制链接</button>
+                <button class="icon-btn like-btn" data-count="57" aria-label="点赞这条资讯">♥ <span>57</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="活动" data-name="冬季影像沙龙：夜拍工作坊">
+          <figure><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=60" alt="夜间拍摄现场摄影师调整相机与三脚架" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">活动</span><span class="tag warm">限额</span></div>
+            <h3>冬季影像沙龙：夜拍工作坊</h3>
+            <p>工作坊将在 2026 年 12 月 19 日晚间举行，围绕弱光拍摄的三脚架使用、高感光度设置与现场光判断展开实操。参与成员需自备机身与至少一支大光圈镜头，现场分组进行街拍练习与复盘。</p>
+            <div class="card-foot">
+              <span class="meta">2026-12-19 晚</span>
+              <div class="actions">
+                <button class="icon-btn copy-btn" data-url="https://www.chinaphotoassociation.example/events/night-workshop">复制链接</button>
+                <button class="icon-btn like-btn" data-count="41" aria-label="点赞这条资讯">♥ <span>41</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="展览" data-name="会员摄影作品展·冬季巡展">
+          <figure><img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=800&q=60" alt="美术馆内悬挂的摄影作品展览现场" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">展览</span><span class="tag warm">巡展</span></div>
+            <h3>会员摄影作品展·冬季巡展</h3>
+            <p>从本年会员投稿中遴选出 120 幅作品，按风光、人文、纪实、生态四个单元分区展出。巡展首站结束后将移展至两座城市，展期内设有作者交流专场，观众可与入选作者面对面讨论拍摄过程。</p>
+            <div class="card-foot">
+              <span class="meta">2026-12-10 开幕</span>
+              <div class="actions">
+                <button class="icon-btn copy-btn" data-url="https://www.chinaphotoassociation.example/events/winter-tour">复制链接</button>
+                <button class="icon-btn like-btn" data-count="73" aria-label="点赞这条资讯">♥ <span>73</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="专题" data-name="胶片复兴：从冲洗到扫描的实践记录">
+          <figure><img src="https://images.unsplash.com/photo-1519638831568-d9897f54ed69?auto=format&fit=crop&w=800&q=60" alt="暗房内晾挂的胶片与冲洗器具" loading="lazy"></figure>
+          <div class="card-body">
+            <div class="tagline"><span class="tag">专题</span><span class="tag warm">胶片</span></div>
+            <h3>胶片复兴：从冲洗到扫描的实践记录</h3>
+            <p>专题整理了会员在黑白冲洗与彩色扫描中的实践数据，包括显影液稀释比例、定影时间与扫描色彩管理。文章强调，理解胶片流程有助于更准确地判断曝光与影调，这同样适用于数码摄影创作。</p>
+            <div class="card-foot">
+              <span class="meta">2026-12-05 更新</span>
+              <div class="actions">
+                <button class="icon-btn copy-btn" data-url="https://www.chinaphotoassociation.example/events/film-process">复制链接</button>
+                <button class="icon-btn like-btn" data-count="62" aria-label="点赞这条资讯">♥ <span>62</span></button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="voiceTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Member Voice</p>
+        <h2 id="voiceTitle">会员们怎么说</h2>
+        <p>来自不同城市、不同拍摄方向的会员，分享了他们在中国摄影家协会官网上的使用体验。</p>
+      </div>
+      <div class="grid g2">
+        <div class="quote">
+          <p>“我拍了六年街头，一直没地方放这些照片。第一次把作品投到这里，收到的不只是数字，而是有人认真告诉我第三张的光比判断得很好。这种反馈对创作者很重要。”</p>
+          <cite>何知微 · 人文摄影会员</cite>
+        </div>
+        <div class="quote">
+          <p>“冬季夜拍工作坊让我第一次系统理解高感光度与降噪的取舍。老师没有否定我的参数，而是一张张拆开讲为什么这个瞬间该放弃画质换得动作的完整。”</p>
+          <cite>苏野 · 风光摄影会员</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faqTitle">常见问题</h2>
+        <p>关于会员投稿、影赛报名与作品版权，这里汇总了最常被问到的问题，点击标题即可展开查看。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何成为会员并提交作品？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">在会员服务入口填写基本资料与拍摄方向说明即可提交申请。成为会员后可在中国摄影家协会官网的会员摄影作品展栏目上传作品，每件作品需附标题、拍摄地点、年份与不超过两百字的自述。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">投稿作品的版权归谁？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">作品著作权始终归作者本人所有。协会仅在会员作品展与年度展览等明确标注的范围内进行展示，如需用于其他用途会另行取得作者书面同意。作者可随时申请下架自己的作品。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">影赛报名有哪些作品格式要求？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">提交文件建议为长边不少于三千像素的 JPEG 或 TIFF，色彩空间使用 sRGB，不添加水印与边框。组照请在文件名中标注序号，并附一段整体说明，方便评审理解叙事结构。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">摄影创作指导如何参与？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">创作指导以线上专题与线下工作坊两种形式开展。线上专题长期可读，线下工作坊按季度公布名额，会员报名后由协会按拍摄方向分组。工作坊结束后会提供一份针对个人作品的评阅记录。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">在生态摄影中如何把握拍摄距离？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">优先使用长焦镜头从远处观察，避免为接近主体而惊扰动物，尤其要远离繁殖期的鸟巢与巢区。若动物出现明显警觉反应，应立即停止接近并撤离。生存安全永远优先于画面。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contact</p>
+        <h2 id="contactTitle">与中国摄影家协会官网保持联系</h2>
+        <p>
+          如果你有精彩的影像故事希望被更多人看到，或希望参与下一次影像沙龙与作品征集，欢迎通过以下方式与我们沟通。协会每个工作日的 9:00 至 18:00 均有工作人员在线处理会员咨询与投稿问题。
+        </p>
+      </div>
+      <div class="grid g2">
+        <div class="card" style="padding:1.2rem">
+          <h3>投稿与会员咨询</h3>
+          <p>会员投稿邮箱：member@chinaphotoassociation.example<br>影赛报名咨询：expo@chinaphotoassociation.example</p>
+          <p>地址：城市文化中心影像馆三层（公开接待日每周三）</p>
+          <button class="btn small copy-btn" data-url="https://www.chinaphotoassociation.example/">复制官网链接</button>
+        </div>
+        <div class="card" style="padding:1.2rem">
+          <h3>参与方式</h3>
+          <p>你可以先浏览会员摄影作品展，选出你欣赏的作品并收藏；也可以查看影赛资讯，提前准备一组符合要求的影像故事；如需系统提升，可参加摄影创作指导专题与季节工作坊。</p>
+          <p>所有活动信息均以官网发布为准，建议收藏本页以便随时查看更新。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>中国摄影家协会官网</h3>
+        <p style="color:#a9c2e6;font-size:.9rem">摄影艺术交流与会员作品展示平台，服务于每一位认真拍照的人。我们记录光线，也记录被光线照亮的日常。</p>
+      </div>
+      <div>
+        <h3>栏目导航</h3>
+        <ul>
+          <li><a href="#works">会员作品展</a></li>
+          <li><a href="#topics">摄影创作指导</a></li>
+          <li><a href="#events">影赛资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与入口</h3>
+        <ul>
+          <li><a href="#works">作品投稿</a></li>
+          <li><a href="#events">影赛报名</a></li>
+          <li><a href="#contact">会员咨询</a></li>
+          <li><a href="#faq">版权说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务时间</h3>
+        <ul>
+          <li>工作日 9:00 – 18:00</li>
+          <li>公开接待日：每周三</li>
+          <li>影赛咨询：expo@chinaphotoassociation.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 中国摄影家协会官网 · 摄影艺术交流平台</span>
+      <span>影像有温度，交流无止境</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2100);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth < 860){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰';
+    }
+  });
+
+  /* 卡片筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var emptyNote = document.getElementById('emptyNote');
+  var searchInput = document.getElementById('searchInput');
+  var searchForm = document.getElementById('searchForm');
+  var currentFilter = 'all';
+  var currentQuery = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var name = (card.getAttribute('data-name') || '');
+      var text = (card.textContent || '');
+      var tagOk = (currentFilter === 'all') || tags.indexOf(currentFilter) > -1;
+      var q = currentQuery.trim();
+      var queryOk = !q || name.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = tagOk && queryOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    currentQuery = searchInput.value;
+    applyFilter();
+    if(currentQuery.trim()){
+      toast('已按“' + currentQuery.trim() + '”筛选作品');
+    }else{
+      toast('已显示全部作品');
+    }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value === ''){
+      currentQuery = '';
+      applyFilter();
+    }
+  });
+
+  /* 点赞 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var span = likeBtn.querySelector('span');
+      var base = parseInt(likeBtn.getAttribute('data-count'), 10) || 0;
+      var liked = likeBtn.classList.toggle('liked');
+      span.textContent = liked ? (base + 1) : base;
+      likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      if(liked){ toast('已点赞，感谢你的共鸣'); }
+      return;
+    }
+
+    /* 收藏 */
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      toast(saved ? '已加入你的收藏清单' : '已取消收藏');
+      return;
+    }
+
+    /* 复制链接 */
+    var copyBtn = e.target.closest('.copy-btn');
+    if(copyBtn){
+      var url = copyBtn.getAttribute('data-url') || location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          toast('链接已复制，可分享给同好');
+        }, function(){
+          toast('复制失败，请手动复制地址');
+        });
+      }else{
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); toast('链接已复制，可分享给同好'); }
+        catch(err){ toast('复制失败，请手动复制地址'); }
+        document.body.removeChild(ta);
+      }
+      return;
+    }
+
+    /* FAQ 折叠 */
+    var faqQ = e.target.closest('.faq-q');
+    if(faqQ){
+      var item = faqQ.closest('.faq-item');
+      var open = item.classList.toggle('open');
+      faqQ.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var sign = faqQ.querySelector('.sign');
+      if(sign){ sign.textContent = open ? '－' : '＋'; }
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
